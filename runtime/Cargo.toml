@@ -1,0 +1,11 @@
+[package]
+name = "runtime"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+component-example = { path="../component-example", version = "0.1.0", artifact = "cdylib", target = "wasm32-unknown-unknown" }
+
+[dependencies]
+wasmtime = "39.0.1"
+wit-component = "0.242.0"
