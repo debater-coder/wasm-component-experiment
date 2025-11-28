@@ -1,5 +1,3 @@
-#![no_std]
-
 mod bindings {
     wit_bindgen::generate!();
 

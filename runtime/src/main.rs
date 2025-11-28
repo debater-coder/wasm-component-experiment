@@ -49,11 +49,10 @@ fn main() -> wasmtime::Result<()> {
         .get_export_index(&mut store, Some(&add_instance), "add")
         .expect("add interface not found");
     let func = instance
-        .get_func(&mut store, add_instance)
+        .get_typed_func::<(u32, u32), (u32,)>(&mut store, add_instance)
         .expect("add export not found");
 
-    let mut result = [U32(0)];
-    func.call(&mut store, &[U32(2), U32(2)], &mut result)?;
+    let (result,) = func.call(&mut store, (2, 2))?;
 
     println!("2 + 2 = {:?}", result);
 
